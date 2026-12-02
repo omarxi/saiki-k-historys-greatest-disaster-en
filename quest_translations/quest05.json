@@ -1,0 +1,24 @@
+{
+  "quest": 5,
+  "title": "Kuusuke's Challenge",
+  "desc": "Kuusuke has turned Matsuzaki into a kugutsu, and he has come to fight Kusuo. Release Matsuzaki from the kugutsu device and turn him back to normal!",
+  "entries": {
+    "1": "...Hey.",
+    "2": "...Am I supposed to do this all by myself...?",
+    "3": "What a cliche video game trope.",
+    "4": "...Next time I see him, I won't rest until I give him a piece of my mind.",
+    "5": "Exercise, exercise! Exercise, exercise!",
+    "6": "I already am, though?",
+    "7": "Found it.",
+    "8": "Ugh...",
+    "9": "How was it?",
+    "10": "...Huh? What the heck was I...",
+    "11": "Looks like you're back to normal.",
+    "12": "Whoa! This is the school! I'm sure I was at home...",
+    "13": "Well alright. Since I'm already at school, I might as well go do my rounds.",
+    "14": "...Aren't you moving on a little too fast?",
+    "15": "Good grief. When is all this going to end?",
+    "16": "Fufufu... I figured as much, but Matsuzaki was no match for you.",
+    "17": "Still, Kusuo, this has only just begun. Fufu... Ahahaha!"
+  }
+}

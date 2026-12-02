@@ -1,0 +1,31 @@
+{
+  "quest": 0,
+  "title": "Intro",
+  "desc": "Kusuo's control device malfunctions and his powers go haywire, devastating the area. Kuusuke appears and tells Kusuo to use his restoration powers to turn Earth's time back by one day.",
+  "entries": {
+    "1": "...What happened?",
+    "2": "I'm pretty sure that I was just at school... Wait, how did this even happen?",
+    "3": "Was it my control device?! No way... My powers went haywire...",
+    "4": "Fufufu.",
+    "5": "This voice...",
+    "6": "Hey Kusuo, long time no see, huh? How's it going these days?",
+    "7": "What do you mean by that...? Were you the one who did this?",
+    "8": "Nope, your powers are definitely at fault.",
+    "9": "Though I do admit that I may have played a part.",
+    "10": "What?",
+    "11": "Your control device. It's been malfunctioning, hasn't it?",
+    "12": "I remodeled it so that when you get really stressed out, it explodes.",
+    "13": "And why would you do that?",
+    "14": "It's all because I want to play with you, Kusuo.",
+    "15": "...",
+    "16": "And that's not all. I've prepared a lot of other things too.",
+    "17": "What are you up to now?",
+    "18": "In any case, you should probably turn back time on Earth with your restoration powers. I can explain the rest later.",
+    "19": "You don't need to tell me that.",
+    "20": "...How did this happen?",
+    "21": "...Because of your lack of motivation.",
+    "22": "...I've never had any motivation to begin with.",
+    "23": "Come on then, show some!",
+    "24": "I guess I have no choice."
+  }
+}

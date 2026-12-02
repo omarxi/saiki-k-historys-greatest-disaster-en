@@ -1,0 +1,13 @@
+# Never commit copyrighted ROMs, extracted game assets, or temporary build artifacts
+*.3ds
+*.cia
+*.html
+extracted/
+guides/
+patched/00040000001A0D00/
+patched/exefs_code.bin
+patched/smdh.bin
+quest_inputs/
+aligned_quests.json
+**/__pycache__/
+*.pyc
