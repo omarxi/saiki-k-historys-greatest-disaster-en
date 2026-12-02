@@ -17,7 +17,7 @@ Full English translation patch (`xdelta3`) for *Saiki Kusuo no Ψ-nan: Shijou Ψ
 
 ## How to Patch
 
-Download `Saiki_K_EN.xdelta` from the [v1.0 Release](https://github.com/omarxi/saiki-k-historys-greatest-disaster-en-/releases/tag/v1.0) (or `patched/Saiki_K_EN.xdelta` in this repo). You need a **decrypted** Japanese `.3ds` ROM of *Saiki Kusuo no Sainan: Shijou Saidai no Sainan?!* matching:
+Download `Saiki_K_EN.xdelta` from the [v1.0 Release](https://github.com/omarxi/saiki-k-historys-greatest-disaster-en/releases/tag/v1.0) (or `patched/Saiki_K_EN.xdelta` in this repo). You need a **decrypted** Japanese `.3ds` ROM of *Saiki Kusuo no Sainan: Shijou Saidai no Sainan?!* matching:
 - **Base ROM SHA-256:** `ea8f14af704c60ca7fe0d9bd729292a70398662604651513590293fbe7c58097`
 
 ### Option A: Delta Patcher (Windows / macOS / Linux GUI)
