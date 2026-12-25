@@ -1,7 +1,7 @@
 {
   "quest": 20,
   "title": "Terror! The Hungry Demon!",
-  "desc": "Mera-san has been turned into a Kugutsu?! Thinking Kusuo is food, she's coming right after him. Defeat the K-Mechas and bring her back to normal!",
+  "desc": "Mera-san became a Kugutsu and thinks Kusuo is food?! Defeat the K-Mechas and turn her back!",
   "entries": {
     "1": "...Hey hey.",
     "2": "Hisssssss...",
@@ -11,11 +11,11 @@
     "6": "Th-Thank you for the food!",
     "7": "Good grief, though Mera-san is always like this.",
     "8": "Defeat Kugutsu Mera-san and the K-Mechas!",
-    "9": "Meat, meat, meat, meat, veggies, meat, meat, meat...",
+    "9": "[[Meat, meat, meat, meat, veggies, meat, meat, meat...]]",
     "10": "Hey hey, eat a more balanced diet...",
-    "11": "Unlimited rice refills?! Can I eat all of it?!",
+    "11": "[[Unlimited rice refills?! Can I eat all of it?!]]",
     "12": "You really look like you might do it.",
-    "13": "Grilled meat?!",
+    "13": "[[Grilled meat?!]]",
     "14": "Don't call people meat.",
     "15": "Phew, it's destroyed. Go back to the way you were.",
     "16": "Oh, what? Saiki-kun? ...What about the rice?",

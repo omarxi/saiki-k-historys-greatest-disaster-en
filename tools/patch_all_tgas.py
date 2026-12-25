@@ -22,6 +22,7 @@ def replace_label(
     align: str = "left",
     bg_fill=(0, 0, 0, 0),
     clear_box: tuple[int, int, int, int] | None = None,
+    max_font: int | None = None,
 ):
     """Clear clear_box (or box) and render text strictly clipped inside box (zero bleed into adjacent UV sprites)."""
     cx1, cy1, cx2, cy2 = clear_box if clear_box is not None else box
@@ -40,7 +41,7 @@ def replace_label(
     dtmp = ImageDraw.Draw(dummy)
 
     def best_fit(ttf_path: str):
-        max_sz = min(bh, 48)
+        max_sz = min(bh, max_font if max_font is not None else 48)
         for sz in range(max_sz, 6, -1):
             f = ImageFont.truetype(ttf_path, sz)
             bb = dtmp.multiline_textbbox((0, 0), text, font=f, stroke_width=sw, spacing=1)
@@ -54,7 +55,7 @@ def replace_label(
 
     sz_reg, f_reg, bb_reg = best_fit(FONT_BOLD)
     sz_cond, f_cond, bb_cond = best_fit(FONT_COND_BOLD)
-    if sz_cond > sz_reg + 1 or (sz_reg <= 9 and sz_cond >= sz_reg):
+    if max_font is not None or sz_cond > sz_reg + 1 or (sz_reg <= 9 and sz_cond >= sz_reg):
         best_font, bbox = f_cond, bb_cond
     else:
         best_font, bbox = f_reg, bb_reg
@@ -205,14 +206,14 @@ def patch_all_tgas() -> dict[str, bytes]:
         ]),
         # === ROOM MENU 02: POWER-UP & STATUS (roommenu00.spr) ===
         ("menu_com", "roommenu02.tga", [
-            ((4, 4, 80, 20), "Psychokinesis", WHITE, BLACK, 1, "left", NONE),
-            ((80, 4, 144, 20), "Telepathy", WHITE, BLACK, 1, "left", NONE),
-            ((148, 4, 184, 20), "X-Ray", WHITE, BLACK, 1, "left", NONE),
-            ((188, 4, 252, 20), "Invisibility", WHITE, BLACK, 1, "left", NONE),
-            ((4, 24, 68, 40), "Clairvoyance", WHITE, BLACK, 1, "left", NONE),
-            ((72, 24, 108, 40), "Power", WHITE, BLACK, 1, "left", NONE),
-            ((112, 24, 164, 40), "Stress", WHITE, BLACK, 1, "left", NONE),
-            ((168, 24, 216, 40), "Apport", WHITE, BLACK, 1, "left", NONE),
+            ((4, 4, 80, 20), "Psychokinesis", WHITE, BLACK, 1, "left", NONE, None, 13),
+            ((80, 4, 144, 20), "Telepathy", WHITE, BLACK, 1, "left", NONE, None, 13),
+            ((148, 4, 184, 20), "X-Ray", WHITE, BLACK, 1, "left", NONE, None, 13),
+            ((188, 4, 252, 20), "Invisibility", WHITE, BLACK, 1, "left", NONE, None, 13),
+            ((4, 24, 68, 40), "Clairvoyance", WHITE, BLACK, 1, "left", NONE, None, 13),
+            ((72, 24, 108, 40), "Power", WHITE, BLACK, 1, "left", NONE, None, 13),
+            ((112, 24, 164, 40), "Stress", WHITE, BLACK, 1, "left", NONE, None, 13),
+            ((168, 24, 216, 40), "Apport", WHITE, BLACK, 1, "left", NONE, None, 13),
             ((4, 80, 60, 92), "Owned", WHITE, BLACK, 1, "left", NONE),
             ((64, 80, 96, 92), "Held", WHITE, BLACK, 1, "center", NONE, (64, 80, 100, 92)),
             ((4, 96, 132, 116), "Faster activation", WHITE, BLACK, 2, "left", NONE),
@@ -224,25 +225,25 @@ def patch_all_tgas() -> dict[str, bytes]:
         ]),
         # === ROOM MENU 04: INFO / FASHION / QR (roommenu00.spr) ===
         ("menu_com", "roommenu04.tga", [
-            ((4, 4, 64, 16), "Psychokinesis", WHITE, BLACK, 1, "left", NONE),
-            ((4, 16, 56, 28), "Telepathy", WHITE, BLACK, 1, "left", NONE),
-            ((4, 28, 36, 40), "X-Ray", WHITE, BLACK, 1, "left", NONE),
-            ((4, 40, 52, 52), "Invisibility", WHITE, BLACK, 1, "left", NONE),
-            ((4, 52, 52, 64), "Clairvoyance", WHITE, BLACK, 1, "left", NONE),
-            ((4, 64, 36, 76), "Power", WHITE, BLACK, 1, "left", NONE),
-            ((4, 76, 44, 88), "Stress", WHITE, BLACK, 1, "left", NONE),
-            ((4, 88, 44, 100), "Apport", WHITE, BLACK, 1, "left", NONE),
+            ((4, 4, 64, 16), "Psychokinesis", WHITE, BLACK, 1, "left", NONE, None, 10),
+            ((4, 16, 56, 28), "Telepathy", WHITE, BLACK, 1, "left", NONE, None, 10),
+            ((4, 28, 36, 40), "X-Ray", WHITE, BLACK, 1, "left", NONE, None, 10),
+            ((4, 40, 52, 52), "Invisibility", WHITE, BLACK, 1, "left", NONE, None, 10),
+            ((4, 52, 52, 64), "Clairvoyance", WHITE, BLACK, 1, "left", NONE, None, 10),
+            ((4, 64, 36, 76), "Power", WHITE, BLACK, 1, "left", NONE, None, 10),
+            ((4, 76, 44, 88), "Stress", WHITE, BLACK, 1, "left", NONE, None, 10),
+            ((4, 88, 44, 100), "Apport", WHITE, BLACK, 1, "left", NONE, None, 10),
             ((4, 104, 72, 116), "Control Device", PINK, BLACK, 1, "left", NONE),
             ((4, 116, 44, 128), "Outfits", PINK, BLACK, 1, "left", NONE),
             ((96, 100, 228, 120), "Scan QR Code", WHITE, BLACK, 2, "center", NONE),
-            ((4, 132, 80, 148), "Missions Clear", WHITE, BLACK, 1, "left", NONE),
-            ((82, 132, 154, 148), "Complete %", WHITE, BLACK, 1, "left", NONE),
-            ((156, 132, 228, 148), "Play Time", WHITE, BLACK, 1, "left", NONE),
-            ((4, 148, 52, 164), "Outfits", WHITE, BLACK, 1, "left", NONE),
-            ((56, 148, 128, 164), "Devices", WHITE, BLACK, 1, "left", NONE),
-            ((132, 148, 208, 164), "Text T-Shirts", WHITE, BLACK, 1, "left", NONE),
-            ((4, 164, 82, 180), "Situations", WHITE, BLACK, 1, "left", NONE),
-            ((84, 164, 160, 180), "Secret Scenes", WHITE, BLACK, 1, "left", NONE),
+            ((4, 132, 80, 148), "Missions Clear", WHITE, BLACK, 1, "left", NONE, None, 12),
+            ((82, 132, 154, 148), "Complete %", WHITE, BLACK, 1, "left", NONE, None, 12),
+            ((156, 132, 228, 148), "Play Time", WHITE, BLACK, 1, "left", NONE, None, 12),
+            ((4, 148, 52, 164), "Outfits", WHITE, BLACK, 1, "left", NONE, None, 12),
+            ((56, 148, 128, 164), "Devices", WHITE, BLACK, 1, "left", NONE, None, 12),
+            ((132, 148, 208, 164), "Text T-Shirts", WHITE, BLACK, 1, "left", NONE, None, 12),
+            ((4, 164, 82, 180), "Situations", WHITE, BLACK, 1, "left", NONE, None, 12),
+            ((84, 164, 160, 180), "Secret Scenes", WHITE, BLACK, 1, "left", NONE, None, 12),
             ((4, 184, 140, 204), "Download Play:", WHITE, BLACK, 2, "left", NONE),
             ((4, 204, 128, 224), "Train up to 4 players", WHITE, BLACK, 2, "left", NONE),
             ((4, 228, 200, 244), "Align QR Code inside camera frame", WHITE, ORANGE, 1, "left", NONE),
@@ -528,12 +529,16 @@ def patch_all_tgas() -> dict[str, bytes]:
             orig_bytes = f.read()
         img = decode_ctpk(orig_bytes).rotate(-90, expand=True)
         for item in labels:
-            if len(item) == 8:
+            if len(item) == 9:
+                box, text, fill, outline, sw, align, bg_fill, cbox, mfont = item
+            elif len(item) == 8:
                 box, text, fill, outline, sw, align, bg_fill, cbox = item
+                mfont = None
             else:
                 box, text, fill, outline, sw, align, bg_fill = item
                 cbox = None
-            replace_label(img, box, text, fill=fill, outline=outline, stroke_w=sw, align=align, bg_fill=bg_fill, clear_box=cbox)
+                mfont = None
+            replace_label(img, box, text, fill=fill, outline=outline, stroke_w=sw, align=align, bg_fill=bg_fill, clear_box=cbox, max_font=mfont)
         # Save preview
         bg = Image.new("RGBA", img.size, (40, 40, 48, 255))
         bg.paste(img, (0, 0), img)

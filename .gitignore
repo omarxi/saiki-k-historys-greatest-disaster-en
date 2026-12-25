@@ -11,3 +11,5 @@ quest_inputs/
 aligned_quests.json
 **/__pycache__/
 *.pyc
+*.bak
+save_sys*

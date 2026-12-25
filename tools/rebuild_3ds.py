@@ -260,6 +260,10 @@ def verify_rebuilt_rom(rom_path: str) -> None:
         code_bytes = f.read(code_sz)
         assert hashlib.sha256(code_bytes).digest() == ehdr[0x1E0:0x200], "ExeFS .code hash mismatch!"
         assert struct.unpack_from("<I", code_bytes, 0x0AE460)[0] == 0xE3A01000, "Horizontal .code patch missing!"
+        assert struct.unpack_from("<I", code_bytes, 0x0AD508)[0] == 0x02451021, "Bottom-left green bubble X patch missing!"
+        assert struct.unpack_from("<I", code_bytes, 0x026B68)[0] == 0xE1A00000, "Horizontal CFont::Draw scratch/red patch missing!"
+        assert struct.unpack_from("<4f", code_bytes, 0x026E30) == (124.0, 220.0, 12.0, 0.0), "ScratchMgr rect pool mismatch!"
+        assert struct.unpack_from("<I", code_bytes, 0x17D480)[0] == 0xE3A01080, "128-glyph UI CFont buffer expansion missing!"
         icon_off, icon_sz = struct.unpack_from("<II", ehdr, 2 * 16 + 8)
         f.seek(p0_base + exefs_off * 0x200 + 0x200 + icon_off)
         icon_bytes = f.read(icon_sz)
@@ -327,8 +331,11 @@ def main():
     print(f"Total RomFS size: {len(romfs_blob):#x} ({romfs_media_sz * 0x200:#x} aligned)")
 
     patched_code = open(PATCH_CODE, "rb").read()
+    template_rom = ORIG_ROM if os.path.exists(ORIG_ROM) else OUT_ROM
+    assert os.path.exists(template_rom), f"No base .3ds ROM found at {ORIG_ROM} or {OUT_ROM}!"
+    tmp_rom = OUT_ROM + ".tmp"
 
-    with open(ORIG_ROM, "rb") as orig_f:
+    with open(template_rom, "rb") as orig_f:
         ncsd = bytearray(orig_f.read(0x200))
         p0_off_u, p0_sz_u = struct.unpack_from("<II", ncsd, 0x120)
         p0_base = p0_off_u * 0x200
@@ -378,7 +385,7 @@ def main():
         # Write updated NCCH header into pre_romfs
         pre_romfs[p0_base : p0_base + 0x200] = ncch
 
-        # Read Partitions 1..7 from original ROM
+        # Read Partitions 1..7 from template ROM
         extra_parts = []
         for i in range(1, 8):
             off_u, sz_u = struct.unpack_from("<II", ncsd, 0x120 + i * 8)
@@ -386,7 +393,8 @@ def main():
                 orig_f.seek(off_u * 0x200)
                 extra_parts.append((i, orig_f.read(sz_u * 0x200)))
 
-    with open(OUT_ROM, "wb") as out_f:
+    orig_sz = os.path.getsize(template_rom)
+    with open(tmp_rom, "wb") as out_f:
         out_f.write(pre_romfs)
         out_f.write(romfs_blob)
         if len(romfs_blob) % 0x200:
@@ -400,7 +408,6 @@ def main():
             out_f.write(pdata)
             cur_u += sz_u
 
-        orig_sz = os.path.getsize(ORIG_ROM)
         cur_bytes = cur_u * 0x200
         if cur_bytes < orig_sz:
             out_f.write(b"\xff" * (orig_sz - cur_bytes))
@@ -410,6 +417,7 @@ def main():
         out_f.seek(0)
         out_f.write(ncsd)
 
+    os.replace(tmp_rom, OUT_ROM)
     print(f"Rebuilt patched ROM: {OUT_ROM} ({os.path.getsize(OUT_ROM):,} bytes)")
     verify_rebuilt_rom(OUT_ROM)
 

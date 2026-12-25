@@ -1,7 +1,7 @@
 {
   "quest": 2,
   "title": "Search for the Lost Puppy",
-  "desc": "You've found yourself on the lookout for a lost puppy hiding somewhere in the park. Use your clairvoyance and X-ray vision to look for it.",
+  "desc": "You're searching for a lost puppy hiding in the park. Use Clairvoyance and X-Ray to find it!",
   "entries": {
     "1": "...Good grief. Maybe trying to take a shortcut today was a mistake...",
     "2": "You sure it's this area?",
@@ -17,7 +17,7 @@
     "12": "I came to continue the explanation.",
     "13": "Continue? Didn't you finish everything the other day?",
     "14": "Haven't you noticed there's something strange about your psychic powers?",
-    "15": "...Well, it's been hard to hear with my telepathy, and hard to see through objects, but other than that nothing has changed.",
+    "15": "...Well, telepathy's been hard to hear and X-ray's been fuzzy, but other than that nothing has changed.",
     "16": "Don't you consider those parts strange!?",
     "17": "And? What about it?",
     "18": "Fufufu, that's actually because of your control device too.",

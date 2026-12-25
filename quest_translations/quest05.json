@@ -1,13 +1,13 @@
 {
   "quest": 5,
   "title": "Kuusuke's Challenge",
-  "desc": "Kuusuke has turned Matsuzaki into a kugutsu, and he has come to fight Kusuo. Release Matsuzaki from the kugutsu device and turn him back to normal!",
+  "desc": "Kuusuke turned Matsuzaki into a Kugutsu to fight you. Break the device and change him back!",
   "entries": {
     "1": "...Hey.",
     "2": "...Am I supposed to do this all by myself...?",
     "3": "What a cliche video game trope.",
     "4": "...Next time I see him, I won't rest until I give him a piece of my mind.",
-    "5": "Exercise, exercise! Exercise, exercise!",
+    "5": "[[Exercise, exercise! Exercise, exercise!]]",
     "6": "I already am, though?",
     "7": "Found it.",
     "8": "Ugh...",
